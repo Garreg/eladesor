@@ -3,7 +3,7 @@ import { DM_Sans, Playfair_Display } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
-import { site, themeBoot } from "@/lib/site";
+import { brandTitleSeparator, site, themeBoot } from "@/lib/site";
 import "./globals.css";
 
 const sans = DM_Sans({
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.title,
-    template: "%s — Eladesor",
+    template: `%s${brandTitleSeparator}${site.name}`,
   },
   description: site.description,
   applicationName: site.name,

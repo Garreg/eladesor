@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site, withBrandTitle } from "@/lib/site";
+
+const title = "Privacy policy";
+const description =
+  "How Eladesor handles enquiries sent through eladesor.co.uk, and what this site does not collect.";
 
 export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: "How Eladesor handles enquiries sent through eladesor.co.uk, and what this site does not collect.",
+  title,
+  description,
   alternates: { canonical: "/privacy" },
   openGraph: {
-    title: "Privacy policy — Eladesor",
-    description: "How Eladesor handles enquiries sent through eladesor.co.uk, and what this site does not collect.",
-    url: "https://eladesor.co.uk/privacy",
+    title: withBrandTitle(title),
+    description,
+    url: `${site.url}/privacy`,
     images: [
       {
         url: "/opengraph-image",
@@ -17,6 +22,11 @@ export const metadata: Metadata = {
         alt: "Eladesor. Turning opportunity into enterprise.",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: withBrandTitle(title),
+    description,
   },
 };
 

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site, withBrandTitle } from "@/lib/site";
+
+const title = "Terms of use";
+const description = "Terms for using the Eladesor website at eladesor.co.uk.";
 
 export const metadata: Metadata = {
-  title: "Terms of use",
-  description: "Terms for using the Eladesor website at eladesor.co.uk.",
+  title,
+  description,
   alternates: { canonical: "/terms" },
   openGraph: {
-    title: "Terms of use — Eladesor",
-    description: "Terms for using the Eladesor website at eladesor.co.uk.",
-    url: "https://eladesor.co.uk/terms",
+    title: withBrandTitle(title),
+    description,
+    url: `${site.url}/terms`,
     images: [
       {
         url: "/opengraph-image",
@@ -17,6 +21,11 @@ export const metadata: Metadata = {
         alt: "Eladesor. Turning opportunity into enterprise.",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: withBrandTitle(title),
+    description,
   },
 };
 
