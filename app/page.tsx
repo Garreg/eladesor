@@ -8,16 +8,17 @@ import { divisions } from "@/lib/site";
 export default function HomePage() {
   return (
     <>
-      <section className="px-5 pb-0 pt-3 lg:pt-6">
-        <div className="mx-auto grid max-w-6xl items-start gap-4 lg:grid-cols-2 lg:gap-8">
-          <div className="min-w-0">
+      <section className="px-5 pb-0 pt-3 lg:pt-5">
+        <div className="mx-auto grid max-w-6xl items-center gap-3 lg:grid-cols-2 lg:gap-10">
+          <div className="min-w-0 self-center">
             <h1 className="hero-title">
               Turning opportunity into
               <br />
               <em>enterprise.</em>
             </h1>
             <p className="mt-3 max-w-xl text-base leading-6 text-muted">
-              Four divisions, built around one test: would it help someone?
+              Four divisions, each with a plain way to sustain itself. Work starts only when it
+              would help someone.
             </p>
             <Link href="/#group" className="btn-primary mt-4">
               Explore the group
@@ -31,9 +32,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl">
           <h2>The group</h2>
           <p className="lede mt-3 max-w-2xl text-muted">
-            <em className="signature">One group.</em> Eladesor puts digital services, property
-            services, commercial services and business intelligence under one name. Work starts
-            only when it would help someone.
+            <em className="signature">One group.</em> Digital services is live. Property is a
+            prototype. Commercial services and business intelligence are research. Each one has to
+            help someone, and has to be able to support itself.
           </p>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {divisions.map((division) => (
@@ -43,7 +44,10 @@ export default function HomePage() {
                   className="flex min-h-14 items-center gap-3 rounded-2xl border border-line px-4 py-3"
                 >
                   <span className="text-accent tabular-nums">{division.number}</span>
-                  <span>{division.name}</span>
+                  <span className="min-w-0">
+                    <span className="block">{division.name}</span>
+                    <span className="block text-sm text-muted">{division.status}</span>
+                  </span>
                 </Link>
               </li>
             ))}
@@ -54,7 +58,9 @@ export default function HomePage() {
       <section id="divisions" className="section px-5 py-14 lg:py-20">
         <div className="mx-auto max-w-6xl">
           <h2>Divisions</h2>
-          <p className="lede mt-3 max-w-2xl text-muted">Open a row to read what that division does.</p>
+          <p className="lede mt-3 max-w-2xl text-muted">
+            Each row says what the division does, and how it pays for itself. Open a row for the detail.
+          </p>
           <div className="mt-4 border-t border-line">
             <Divisions />
           </div>
@@ -79,6 +85,10 @@ export default function HomePage() {
           <p className="quote mt-3 max-w-3xl">
             Would it help <em className="signature">someone?</em>
           </p>
+          <p className="mt-3 max-w-2xl text-muted">
+            If it would, the next question is whether the work can support itself. Business
+            intelligence, through OnlineNiches, answers that before build time or capital is spent.
+          </p>
           <ul className="mt-5 grid gap-4 sm:grid-cols-3">
             <li>
               <h3>Demand first</h3>
@@ -90,7 +100,7 @@ export default function HomePage() {
             </li>
             <li>
               <h3>Human review</h3>
-              <p className="mt-2 text-muted">A person reviews the work before it goes out.</p>
+              <p className="mt-2 text-muted">A person reviews what is published.</p>
             </li>
           </ul>
         </div>

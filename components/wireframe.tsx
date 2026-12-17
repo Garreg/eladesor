@@ -80,18 +80,16 @@ export function Wireframe() {
   const tiltTargetRef = useRef(0);
   const timeRef = useRef(0);
   const playingRef = useRef(true);
-  const visibleRef = useRef(true);
+  const onScreenRef = useRef(true);
+  const overrideRef = useRef(false);
   const wakeRef = useRef<() => void>(() => {});
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [reduced, setReduced] = useState(false);
 
   useLayoutEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => {
-      const reduce = query.matches;
-      setReduced(reduce);
-      if (reduce) {
+      if (query.matches && !overrideRef.current) {
         playingRef.current = false;
         setPlaying(false);
       }
@@ -109,65 +107,88 @@ export function Wireframe() {
     if (!context) return;
 
     let raf = 0;
-    let looping = false;
     let stopped = false;
-    let last = performance.now();
+    let last = 0;
+    let bitmap = 0;
 
     const paint = () => {
       const css = Math.max(1, Math.round(stage.clientWidth));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(css * dpr);
-      canvas.height = Math.round(css * dpr);
+      const next = Math.round(css * dpr);
+      if (next !== bitmap) {
+        bitmap = next;
+        canvas.width = next;
+        canvas.height = next;
+      }
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       const isDark = document.documentElement.getAttribute("data-theme") !== "light";
       drawMurmur(context, css, shapeRef.current, tiltRef.current, timeRef.current, isDark);
     };
 
     const frame = (now: number) => {
-      looping = false;
-      if (stopped || !visibleRef.current) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
+      raf = 0;
+      if (stopped) return;
+      if (document.hidden || !onScreenRef.current) return;
+      const dt = last === 0 ? 1 / 60 : Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       const shapeDelta = targetRef.current - shapeRef.current;
       const tiltDelta = tiltTargetRef.current - tiltRef.current;
-      shapeRef.current += shapeDelta * dt * 5;
-      tiltRef.current += tiltDelta * dt * 4;
+      shapeRef.current += shapeDelta * Math.min(1, dt * 5);
+      tiltRef.current += tiltDelta * Math.min(1, dt * 4);
       if (playingRef.current) timeRef.current += dt;
       paint();
-      const moving = Math.abs(targetRef.current - shapeRef.current) > 0.002 || Math.abs(tiltTargetRef.current - tiltRef.current) > 0.002;
-      if (visibleRef.current && (playingRef.current || moving)) {
-        looping = true;
+      const settling =
+        Math.abs(targetRef.current - shapeRef.current) > 0.001 ||
+        Math.abs(tiltTargetRef.current - tiltRef.current) > 0.001;
+      if (!stopped && onScreenRef.current && !document.hidden && (playingRef.current || settling)) {
         raf = requestAnimationFrame(frame);
       }
     };
 
     const wake = () => {
-      if (stopped || looping || !visibleRef.current) return;
-      last = performance.now();
-      looping = true;
+      if (stopped || raf || document.hidden || !onScreenRef.current) return;
+      last = 0;
       raf = requestAnimationFrame(frame);
     };
     wakeRef.current = wake;
 
     const resize = new ResizeObserver(() => {
+      bitmap = 0;
       paint();
       wake();
     });
     resize.observe(stage);
-    const seen = new IntersectionObserver(([entry]) => {
-      visibleRef.current = Boolean(entry?.isIntersecting);
-      if (visibleRef.current) wake();
-      else cancelAnimationFrame(raf);
-    });
+
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        onScreenRef.current = Boolean(entry?.isIntersecting);
+        if (onScreenRef.current) wake();
+        else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { threshold: 0 },
+    );
     seen.observe(stage);
+
     const onPointer = (event: PointerEvent) => {
       tiltTargetRef.current = (event.clientX / window.innerWidth - 0.5) * 0.65;
       wake();
     };
-    const onTheme = () => {
-      paint();
+    const onHidden = () => {
+      if (document.hidden) {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        return;
+      }
+      last = 0;
+      wake();
     };
+    const onTheme = () => paint();
+
     window.addEventListener("pointermove", onPointer);
+    document.addEventListener("visibilitychange", onHidden);
     const theme = new MutationObserver(onTheme);
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     paint();
@@ -175,11 +196,13 @@ export function Wireframe() {
 
     return () => {
       stopped = true;
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
       resize.disconnect();
       seen.disconnect();
       theme.disconnect();
       window.removeEventListener("pointermove", onPointer);
+      document.removeEventListener("visibilitychange", onHidden);
     };
   }, []);
 
@@ -194,54 +217,60 @@ export function Wireframe() {
     setPlaying((value) => {
       const next = !value;
       playingRef.current = next;
+      if (next) overrideRef.current = true;
       return next;
     });
     wakeRef.current();
   }
 
+  function openDivision(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    if (window.location.pathname !== "/") return;
+    event.preventDefault();
+    window.history.pushState(null, "", `/#${id}`);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  }
+
   const current = divisions[index] ?? divisions[0];
 
   return (
-    <div className="min-w-0">
+    <>
       <div className="stage">
         <canvas ref={canvasRef} aria-hidden="true" />
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <button type="button" className="icon-button" aria-label="Previous form" onClick={() => choose(index - 1)}>
-          ←
-        </button>
-        <button type="button" className="icon-button" aria-label="Next form" onClick={() => choose(index + 1)}>
-          →
-        </button>
-        <p className="counter text-sm text-ink" aria-hidden="true">
-          {current.number} / 04
-        </p>
-        <em className="signature text-sm">shape.</em>
-        <Link
-          href={`/#${current.id}`}
-          className="text-sm text-ink"
-          onClick={(event) => {
-            if (window.location.pathname !== "/") return;
-            event.preventDefault();
-            window.history.pushState(null, "", `/#${current.id}`);
-            window.dispatchEvent(new HashChangeEvent("hashchange"));
-            const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            document.getElementById(current.id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
-          }}
-        >
-          {current.name} →
-        </Link>
-        <button
-          type="button"
-          className="icon-button"
-          aria-pressed={playing}
-          aria-label={playing ? "Pause animation" : "Play animation"}
-          onClick={togglePlay}
-        >
-          {playing ? "II" : "▷"}
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line py-3 lg:col-span-2">
+        <a href="#group" className="text-sm text-meta">
+          ↓ Scroll to discover
+        </a>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className="counter text-sm text-ink">
+            <span aria-hidden="true">{current.number} / 04</span>
+            <span className="sr-only">
+              Form {current.number} of 04, {current.name}
+            </span>
+            <span aria-hidden="true"> · </span>
+          </p>
+          <Link href={`/#${current.id}`} className="text-sm text-ink" onClick={(event) => openDivision(event, current.id)}>
+            {current.name} →
+          </Link>
+          <button type="button" className="icon-button" aria-label="Previous form" onClick={() => choose(index - 1)}>
+            ←
+          </button>
+          <button type="button" className="icon-button" aria-label="Next form" onClick={() => choose(index + 1)}>
+            →
+          </button>
+          <button
+            type="button"
+            className="icon-button"
+            aria-pressed={playing}
+            aria-label={playing ? "Pause animation" : "Play animation"}
+            onClick={togglePlay}
+          >
+            {playing ? "II" : "▷"}
+          </button>
+        </div>
       </div>
-      {reduced && !playing ? <p className="sr-only">Animation paused because reduced motion is on.</p> : null}
-    </div>
+    </>
   );
 }
