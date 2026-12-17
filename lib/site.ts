@@ -1,11 +1,17 @@
 export const site = {
   name: "Eladesor",
   url: "https://eladesor.co.uk",
-  title: "Eladesor — Turning opportunity into enterprise",
+  title: "Eladesor: UK digital ventures turning opportunity into enterprise",
   description:
-    "Eladesor is a group of four divisions — digital, property, commercial and business intelligence — turning researched opportunity into enterprise.",
+    "Eladesor turns opportunity into enterprise with UK digital ventures, independent business directories, UK cruise travel guides and small-business web services.",
   themeKey: "eladesor-theme",
 } as const;
+
+export const brandTitleSeparator = " | ";
+
+export function withBrandTitle(page: string): string {
+  return `${page}${brandTitleSeparator}${site.name}`;
+}
 
 export const themeBoot = `(function(){try{var k=${JSON.stringify(site.themeKey)};var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark")t="dark";var r=document.documentElement;r.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f5f6f4":"#03090c");}catch(e){}})();`;
 

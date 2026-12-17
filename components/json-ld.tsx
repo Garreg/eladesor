@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { isLiveVenture, site, ventures } from "@/lib/site";
 
 const data = {
   "@context": "https://schema.org",
@@ -7,6 +7,11 @@ const data = {
   url: site.url,
   logo: `${site.url}/mark.svg`,
   description: site.description,
+  subOrganization: ventures.filter(isLiveVenture).map((venture) => ({
+    "@type": "Organization",
+    name: venture.name,
+    url: venture.href,
+  })),
 };
 
 export function JsonLd() {
