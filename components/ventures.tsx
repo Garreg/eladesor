@@ -2,7 +2,7 @@ import { isLiveVenture, ventures } from "@/lib/site";
 
 export function Ventures() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {ventures.map((venture) => {
         const body = (
           <>
@@ -10,7 +10,7 @@ export function Ventures() {
             <span className="text-lg font-medium tracking-[-0.02em] text-ink">{venture.name}</span>
             <span className="text-sm leading-6 text-muted">{venture.description}</span>
             {isLiveVenture(venture) ? (
-              <span className="mt-auto pt-4 text-sm text-ink">
+              <span className="mt-auto pt-2 text-sm text-ink">
                 Visit site
                 <span className="sr-only"> (opens in a new tab)</span>
               </span>
@@ -24,12 +24,12 @@ export function Ventures() {
                 href={venture.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-elev p-5 hover:border-accent"
+                className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-elev p-4 hover:border-accent"
               >
                 {body}
               </a>
             ) : (
-              <article className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-elev p-5">
+              <article className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-elev p-4">
                 {body}
               </article>
             )}

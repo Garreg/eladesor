@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <article className="prose mx-auto max-w-3xl px-5 py-12 sm:py-16">
+    <article className="prose mx-auto max-w-3xl px-5 py-14">
       <h1>Privacy policy</h1>
       <p className="mt-3 text-sm text-muted">17 December 2026</p>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Who this covers</h2>
         <p className="mt-3 text-muted">
           Eladesor publishes this website at eladesor.co.uk. This notice covers the group site
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           address, because those details are not published here.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>What the site collects</h2>
         <p className="mt-3 text-muted">
           The enquiry form asks for your name, email address, organisation if you choose to give
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           choice stays on your device. The site does not use advertising or analytics cookies.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>How an enquiry is used</h2>
         <p className="mt-3 text-muted">
           An enquiry is used to read your message and reply. It is not added to a marketing list.
@@ -60,14 +60,14 @@ export default function PrivacyPage() {
           Correspondence is kept for as long as needed to handle the enquiry and any follow-up.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Sharing</h2>
         <p className="mt-3 text-muted">
           Personal information is not sold. The email provider processes a message so it can be
           delivered. Information may also be disclosed if the law requires it.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Your rights</h2>
         <p className="mt-3 text-muted">
           If you are in the UK, you can ask for a copy of your information, a correction or
@@ -81,11 +81,11 @@ export default function PrivacyPage() {
           .
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Children</h2>
         <p className="mt-3 text-muted">This site is not aimed at children.</p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Changes</h2>
         <p className="mt-3 text-muted">This page will be updated if the notice changes.</p>
       </section>

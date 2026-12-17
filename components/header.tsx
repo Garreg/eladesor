@@ -136,7 +136,7 @@ export function Header() {
   }
 
   return (
-    <header className="site-header">
+    <header id="top" className="site-header">
       <div className="mx-auto flex h-full max-w-6xl items-center gap-3 px-5">
         <Link href="/" aria-label="Eladesor home" className="rounded-full">
           <Logo />

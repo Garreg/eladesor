@@ -10,20 +10,17 @@ export default function AppleIcon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#101418",
+          background: "#03090c",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        <div
-          style={{
-            width: 78,
-            height: 78,
-            border: "10px solid #7ee0d6",
-            transform: "rotate(45deg)",
-          }}
-        />
+        <div style={{ display: "flex", flexDirection: "column", width: 108 }}>
+          <div style={{ width: 108, height: 16, background: "#77fbe1", marginBottom: 14, transform: "skewX(-32deg)" }} />
+          <div style={{ width: 86, height: 16, background: "#77fbe1", marginBottom: 14, transform: "skewX(-32deg)" }} />
+          <div style={{ width: 108, height: 16, background: "#77fbe1", transform: "skewX(-32deg)" }} />
+        </div>
       </div>
     ),
     { ...size },

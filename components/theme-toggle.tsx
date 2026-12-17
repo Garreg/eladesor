@@ -8,7 +8,7 @@ function applyTheme(theme: "light" | "dark") {
   document.documentElement.style.colorScheme = theme;
   localStorage.setItem(site.themeKey, theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "light" ? "#f4f2ec" : "#090b0d");
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f5f6f4" : "#03090c");
 }
 
 export function ThemeToggle() {

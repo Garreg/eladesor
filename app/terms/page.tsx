@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <article className="prose mx-auto max-w-3xl px-5 py-12 sm:py-16">
+    <article className="prose mx-auto max-w-3xl px-5 py-14">
       <h1>Terms of use</h1>
       <p className="mt-3 text-sm text-muted">17 December 2026</p>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>This site</h2>
         <p className="mt-3 text-muted">
           These terms cover eladesor.co.uk. The site describes the Eladesor group. It is general
@@ -36,7 +36,7 @@ export default function TermsPage() {
           address, because those details are not published here.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Other websites</h2>
         <p className="mt-3 text-muted">
           Links to other websites leave eladesor.co.uk. Those sites are responsible for their own
@@ -44,14 +44,14 @@ export default function TermsPage() {
           yet.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>The enquiry form</h2>
         <p className="mt-3 text-muted">
           Do not send unlawful, misleading or abusive messages, and do not try to disrupt the
           form. See the <Link href="/privacy">privacy policy</Link> for how an enquiry is handled.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Availability and liability</h2>
         <p className="mt-3 text-muted">
           Pages may be changed, suspended or removed. The site is not promised to be always
@@ -60,14 +60,14 @@ export default function TermsPage() {
           site or from sites it links to.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Law</h2>
         <p className="mt-3 text-muted">
           These terms are governed by the laws of England and Wales. The courts of England and
           Wales can hear disputes about them.
         </p>
       </section>
-      <section className="mt-8">
+      <section className="mt-6">
         <h2>Contact</h2>
         <p className="mt-3 text-muted">
           Use the <Link href="/#contact">enquiry form</Link>.

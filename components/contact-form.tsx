@@ -84,7 +84,7 @@ export function ContactForm() {
         : null;
 
   return (
-    <form className="relative grid max-w-xl gap-4" action="/api/contact" method="post" onSubmit={onSubmit} noValidate>
+    <form className="relative grid w-full gap-4" action="/api/contact" method="post" onSubmit={onSubmit} noValidate>
       <div className="hp" aria-hidden="true">
         <label>
           Leave this field blank

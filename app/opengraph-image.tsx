@@ -14,27 +14,24 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#090b0d",
-          color: "#f4f2ec",
+          background: "#03090c",
+          color: "#f4f7f7",
           padding: "72px",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, color: "#8eefe6" }}>
-          ELADESOR
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ display: "flex", flexDirection: "column", width: 56 }}>
+            <div style={{ width: 56, height: 9, background: "#77fbe1", marginBottom: 8, transform: "skewX(-32deg)" }} />
+            <div style={{ width: 44, height: 9, background: "#77fbe1", marginBottom: 8, transform: "skewX(-32deg)" }} />
+            <div style={{ width: 56, height: 9, background: "#77fbe1", transform: "skewX(-32deg)" }} />
+          </div>
+          <div style={{ display: "flex", fontSize: 28, letterSpacing: 6, color: "#77fbe1" }}>ELADESOR</div>
         </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            fontSize: 74,
-            lineHeight: 1.05,
-            letterSpacing: -2,
-          }}
-        >
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 72, lineHeight: 1.02, letterSpacing: -2 }}>
           <div style={{ display: "flex" }}>Turning opportunity into</div>
-          <div style={{ display: "flex", color: "#8eefe6" }}>enterprise.</div>
+          <div style={{ display: "flex", color: "#77fbe1" }}>enterprise.</div>
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#c8c4b8" }}>
+        <div style={{ display: "flex", fontSize: 24, color: "#bacace" }}>
           Digital · Property · Commercial · Intelligence
         </div>
       </div>

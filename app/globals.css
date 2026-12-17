@@ -1,48 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #090b0d;
-  --elev: #12171c;
-  --text: #f4f2ec;
-  --muted: #c8c4b8;
-  --accent: #8eefe6;
-  --button: #0f6e68;
-  --button-text: #f4fffd;
-  --line: rgba(244, 242, 236, 0.14);
-  --wire: #7ee0d6;
-  --particle: rgba(244, 242, 236, 0.55);
+  --bg: #03090c;
+  --band: #0b2225;
+  --elev: #102a2e;
+  --text: #f4f7f7;
+  --muted: #bacace;
+  --meta: #c3d0d1;
+  --accent: #77fbe1;
+  --mark: #77fbe1;
+  --button: #77fbe1;
+  --button-text: #03090c;
+  --line: rgba(255, 255, 255, 0.16);
   --danger: #ffb4ab;
-  --scrim: rgba(5, 6, 8, 0.62);
+  --scrim: rgba(3, 9, 12, 0.72);
   --header-h: 3.5rem;
   color-scheme: dark;
   background: var(--bg);
 }
 
 html[data-theme="light"] {
-  --bg: #f4f2ec;
-  --elev: #fffcf7;
-  --text: #14171c;
-  --muted: #3a4150;
-  --accent: #0a5752;
-  --button: #0c5c56;
-  --button-text: #f4fffd;
-  --line: rgba(20, 23, 28, 0.16);
-  --wire: #0a5752;
-  --particle: rgba(20, 23, 28, 0.45);
+  --bg: #f5f6f4;
+  --band: #e9efee;
+  --elev: #ffffff;
+  --text: #0c1417;
+  --muted: #435258;
+  --meta: #435258;
+  --accent: #0a7c70;
+  --mark: #0d7a6f;
+  --button: #0a7c70;
+  --button-text: #f7fffd;
+  --line: rgba(12, 20, 23, 0.14);
   --danger: #9f1239;
-  --scrim: rgba(20, 23, 28, 0.42);
+  --scrim: rgba(12, 20, 23, 0.4);
   color-scheme: light;
   background: var(--bg);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
   --color-canvas: var(--bg);
+  --color-band: var(--band);
   --color-elev: var(--elev);
   --color-ink: var(--text);
   --color-muted: var(--muted);
+  --color-meta: var(--meta);
   --color-accent: var(--accent);
+  --color-mark: var(--mark);
   --color-line: var(--line);
   --color-button: var(--button);
   --color-button-ink: var(--button-text);
@@ -86,18 +91,18 @@ h1,
 h2,
 h3 {
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
 }
 
 h2 {
-  font-size: clamp(1.7rem, 3vw, 2.35rem);
-  line-height: 1.15;
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
 }
 
 h3 {
@@ -107,14 +112,14 @@ h3 {
 }
 
 .hero-title {
-  max-width: 18ch;
-  font-size: clamp(2.15rem, 5.4vw, 5rem);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.2rem, 4.2vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
   text-wrap: wrap;
 }
 
-.hero-title em {
+.hero-title em,
+.signature {
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
   font-style: italic;
   font-weight: 400;
@@ -133,13 +138,9 @@ h3 {
 }
 
 .quote {
-  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
   line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: var(--accent);
+  letter-spacing: -0.04em;
 }
 
 @layer components {
@@ -275,18 +276,20 @@ html:not([data-theme="light"]) .icon-moon {
 
 .stage {
   position: relative;
-  height: 190px;
   width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  background: var(--elev);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #063a404d, transparent);
+}
+
+html[data-theme="light"] .stage {
+  background: radial-gradient(closest-side, rgba(10, 124, 112, 0.16), transparent);
 }
 
 .stage canvas {
   display: block;
   width: 100%;
   height: 100%;
+  mask-image: radial-gradient(closest-side, #000 65%, transparent 96%);
 }
 
 .shape-tabs {
@@ -330,8 +333,8 @@ html:not([data-theme="light"]) .icon-moon {
   width: 100%;
   align-items: center;
   gap: 0.85rem;
-  min-height: 4.25rem;
-  padding: 0.85rem 0;
+  min-height: 3.25rem;
+  padding: 0.55rem 0;
   border: 0;
   background: transparent;
   color: var(--text);
@@ -390,16 +393,6 @@ textarea.field {
 .prose a:hover {
   text-decoration: underline;
 }
-}
-
-@media (min-width: 1024px) {
-  .stage {
-    height: 420px;
-  }
-
-  .hero-title {
-    max-width: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

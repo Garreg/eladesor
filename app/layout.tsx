@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { DM_Sans, Playfair_Display } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { site, themeBoot } from "@/lib/site";
 import "./globals.css";
 
-const sans = Geist({
+const sans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-dm",
 });
 
-const serif = Instrument_Serif({
+const serif = Playfair_Display({
   subsets: ["latin"],
-  weight: "400",
   style: "italic",
   variable: "--font-serif",
 });
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090b0d",
+  themeColor: "#03090c",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -56,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <style
           dangerouslySetInnerHTML={{
-            __html: "html{background:#090b0d}html[data-theme=light]{background:#f4f2ec}",
+            __html: "html{background:#03090c}html[data-theme=light]{background:#f5f6f4}",
           }}
         />
       </head>

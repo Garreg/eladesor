@@ -7,7 +7,7 @@ export const site = {
   themeKey: "eladesor-theme",
 } as const;
 
-export const themeBoot = `(function(){try{var k=${JSON.stringify(site.themeKey)};var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark")t="dark";var r=document.documentElement;r.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f4f2ec":"#090b0d");}catch(e){}})();`;
+export const themeBoot = `(function(){try{var k=${JSON.stringify(site.themeKey)};var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark")t="dark";var r=document.documentElement;r.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f5f6f4":"#03090c");}catch(e){}})();`;
 
 export const divisions = [
   {
